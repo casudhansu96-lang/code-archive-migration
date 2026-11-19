@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { FormEvent } from "react";
-import logoAsset from "@/assets/sambhranta-logo-transparent.png.asset.json";
-import markAsset from "@/assets/sambhranta-mark.png.asset.json";
+const MARK_URL = "/logo-mark.png";
+const LOGO_URL = "/logo.png";
 
 const CONTACT = {
   phone: "+91 63709 63093",
@@ -57,7 +57,7 @@ function Index() {
     <>
       <div className="topbar"><div className="wrap"><span>Construction · Renovation · Interior Design</span><span>Let’s bring your dream space to life</span></div></div>
       <header className="wrap nav">
-        <a className="brand" href="#home" aria-label="Sambhranta Dream Space home"><img className="brandlogo" src={markAsset.url} alt="" width={46} height={46} /><span className="brandname">SAMBHRANTA<br />DREAM SPACE<small>DESIGN · BUILD · LIVE</small></span></a>
+        <a className="brand" href="#home" aria-label="Sambhranta Dream Space home"><img className="brandlogo" src={MARK_URL} alt="" width={46} height={46} /><span className="brandname">SAMBHRANTA<br />DREAM SPACE<small>DESIGN · BUILD · LIVE</small></span></a>
         <nav className="navlinks" aria-label="Main navigation"><a href="#services">Services</a><a href="#about">About</a><a href="#projects">Inspiration</a><a href="#contact">Contact</a><a className="btn btn-primary" href="#quote">Get a Quote ↗</a></nav>
       </header>
       <main>
@@ -150,7 +150,7 @@ function Index() {
         <section className="final-cta"><div className="wrap"><h2>Your dream home starts with one conversation.</h2><a className="btn btn-primary" href="#quote">Get Your Quote ↗</a></div></section>
       </main>
       <footer className="footer"><div className="wrap footer-row">
-        <div className="brand"><img className="footer-logo" src={logoAsset.url} alt="Sambhranta Dream Space — the magical art to create your dream house" width={92} height={92} /><span className="brandname">SAMBHRANTA DREAM SPACE<small style={{ color: "#9fac9f" }}>THE MAGICAL ART TO CREATE YOUR DREAM HOUSE</small></span></div>
+        <div className="brand"><img className="footer-logo" src={LOGO_URL} alt="Sambhranta Dream Space — the magical art to create your dream house" width={92} height={92} /><span className="brandname">SAMBHRANTA DREAM SPACE<small style={{ color: "#9fac9f" }}>THE MAGICAL ART TO CREATE YOUR DREAM HOUSE</small></span></div>
         <div><div className="footer-links"><a href="#services">Services</a><a href="#about">About</a><a href="#projects">Inspiration</a><a href="#quote">Request a Quote</a></div><p>© {new Date().getFullYear()} Sambhranta Dream Space. All rights reserved.</p></div>
       </div></footer>
       <a className="wa-float" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">☏ WhatsApp Us</a>
