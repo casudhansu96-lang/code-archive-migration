@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - The site is a single static page in src/routes/index.tsx styled by classes ported from the original HTML into src/styles.css; it keeps the original design exactly.
+- The site deploys to Vercel: vercel.json uses `npm install --legacy-peer-deps` because plain `npm install` crashes on npm's peer-set resolution bug, and vite.config.ts pins `nitro: { preset: "vercel" }` so the build emits Vercel's own output format (Lovable's build ignores that preset and keeps its Cloudflare target).
