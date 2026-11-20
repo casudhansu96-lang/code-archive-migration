@@ -10,23 +10,37 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ServicesConstructionBangaloreRouteImport } from './routes/services.construction-bangalore'
 import { Route as ServicesConstructionChennaiRouteImport } from './routes/services.construction-chennai'
 import { Route as ServicesInteriorDesignBangaloreRouteImport } from './routes/services.interior-design-bangalore'
 import { Route as ServicesInteriorDesignChennaiRouteImport } from './routes/services.interior-design-chennai'
 import { Route as ServicesRenovationChennaiRouteImport } from './routes/services.renovation-chennai'
+import { Route as ApiPublicJobsSearchRefreshRouteImport } from './routes/api/public/jobs/search-refresh'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -38,6 +52,16 @@ const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ServicesConstructionBangaloreRoute =
   ServicesConstructionBangaloreRouteImport.update({
@@ -69,87 +93,123 @@ const ServicesRenovationChennaiRoute =
     path: '/services/renovation-chennai',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicJobsSearchRefreshRoute =
+  ApiPublicJobsSearchRefreshRouteImport.update({
+    id: '/api/public/jobs/search-refresh',
+    path: '/api/public/jobs/search-refresh',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/services/construction-bangalore': typeof ServicesConstructionBangaloreRoute
   '/services/construction-chennai': typeof ServicesConstructionChennaiRoute
   '/services/interior-design-bangalore': typeof ServicesInteriorDesignBangaloreRoute
   '/services/interior-design-chennai': typeof ServicesInteriorDesignChennaiRoute
   '/services/renovation-chennai': typeof ServicesRenovationChennaiRoute
+  '/api/public/jobs/search-refresh': typeof ApiPublicJobsSearchRefreshRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/services/construction-bangalore': typeof ServicesConstructionBangaloreRoute
   '/services/construction-chennai': typeof ServicesConstructionChennaiRoute
   '/services/interior-design-bangalore': typeof ServicesInteriorDesignBangaloreRoute
   '/services/interior-design-chennai': typeof ServicesInteriorDesignChennaiRoute
   '/services/renovation-chennai': typeof ServicesRenovationChennaiRoute
+  '/api/public/jobs/search-refresh': typeof ApiPublicJobsSearchRefreshRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/services/construction-bangalore': typeof ServicesConstructionBangaloreRoute
   '/services/construction-chennai': typeof ServicesConstructionChennaiRoute
   '/services/interior-design-bangalore': typeof ServicesInteriorDesignBangaloreRoute
   '/services/interior-design-chennai': typeof ServicesInteriorDesignChennaiRoute
   '/services/renovation-chennai': typeof ServicesRenovationChennaiRoute
+  '/api/public/jobs/search-refresh': typeof ApiPublicJobsSearchRefreshRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/projects'
+    | '/reset-password'
+    | '/dashboard'
     | '/services/construction-bangalore'
     | '/services/construction-chennai'
     | '/services/interior-design-bangalore'
     | '/services/interior-design-chennai'
     | '/services/renovation-chennai'
+    | '/api/public/jobs/search-refresh'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/projects'
+    | '/reset-password'
+    | '/dashboard'
     | '/services/construction-bangalore'
     | '/services/construction-chennai'
     | '/services/interior-design-bangalore'
     | '/services/interior-design-chennai'
     | '/services/renovation-chennai'
+    | '/api/public/jobs/search-refresh'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
+    | '/auth'
     | '/contact'
     | '/projects'
+    | '/reset-password'
+    | '/_authenticated/dashboard'
     | '/services/construction-bangalore'
     | '/services/construction-chennai'
     | '/services/interior-design-bangalore'
     | '/services/interior-design-chennai'
     | '/services/renovation-chennai'
+    | '/api/public/jobs/search-refresh'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesConstructionBangaloreRoute: typeof ServicesConstructionBangaloreRoute
   ServicesConstructionChennaiRoute: typeof ServicesConstructionChennaiRoute
   ServicesInteriorDesignBangaloreRoute: typeof ServicesInteriorDesignBangaloreRoute
   ServicesInteriorDesignChennaiRoute: typeof ServicesInteriorDesignChennaiRoute
   ServicesRenovationChennaiRoute: typeof ServicesRenovationChennaiRoute
+  ApiPublicJobsSearchRefreshRoute: typeof ApiPublicJobsSearchRefreshRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -161,11 +221,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -181,6 +255,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/services/construction-bangalore': {
       id: '/services/construction-bangalore'
@@ -217,19 +305,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRenovationChennaiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/search-refresh': {
+      id: '/api/public/jobs/search-refresh'
+      path: '/api/public/jobs/search-refresh'
+      fullPath: '/api/public/jobs/search-refresh'
+      preLoaderRoute: typeof ApiPublicJobsSearchRefreshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ServicesConstructionBangaloreRoute: ServicesConstructionBangaloreRoute,
   ServicesConstructionChennaiRoute: ServicesConstructionChennaiRoute,
   ServicesInteriorDesignBangaloreRoute: ServicesInteriorDesignBangaloreRoute,
   ServicesInteriorDesignChennaiRoute: ServicesInteriorDesignChennaiRoute,
   ServicesRenovationChennaiRoute: ServicesRenovationChennaiRoute,
+  ApiPublicJobsSearchRefreshRoute: ApiPublicJobsSearchRefreshRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

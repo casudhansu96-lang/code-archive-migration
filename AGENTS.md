@@ -33,3 +33,6 @@ use the editor.
 - Public page metadata and sitemap use the owner's canonical origin; keep the static sitemap and explicit prerender inventory synchronized when routes change, and omit lastmod without authoritative page-specific dates.
 - Keep unverified addresses, opening hours, testimonials and project claims out of published structured data; owner setup placeholders belong in the SEO launch guide.
 - The site deploys to Vercel: vercel.json uses `npm install --legacy-peer-deps` because plain `npm install` crashes on npm's peer-set resolution bug, and vite.config.ts pins `nitro: { preset: "vercel" }` so the build emits Vercel's own output format (Lovable's build ignores that preset and keeps its Cloudflare target).
+- Private dashboard routes live under `_authenticated`; report functions require a database-backed report_owner role, while profile edits remain user-scoped to prevent analytics disclosure to ordinary signups.
+- Search Console reports use a durable daily snapshot; re-list verified properties before each refresh, require explicit selection for multiple matches, and never treat search clicks as organic visits.
+- Private account and dashboard routes are noindex and excluded from the public sitemap and prerender inventory; the homepage and public website shell remain unchanged.
