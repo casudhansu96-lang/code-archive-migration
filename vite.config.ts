@@ -14,6 +14,18 @@ export default defineConfig({
   // pins its own Cloudflare target), so it only applies when building on Vercel.
   nitro: { preset: "vercel" },
   tanstackStart: {
+    pages: [
+      { path: "/" },
+      { path: "/services/construction-chennai" },
+      { path: "/services/interior-design-chennai" },
+      { path: "/services/renovation-chennai" },
+      { path: "/services/interior-design-bangalore" },
+      { path: "/services/construction-bangalore" },
+      { path: "/about" },
+      { path: "/contact" },
+      { path: "/projects" },
+    ],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },

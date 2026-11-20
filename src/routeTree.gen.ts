@@ -10,33 +10,146 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ServicesConstructionBangaloreRouteImport } from './routes/services.construction-bangalore'
+import { Route as ServicesConstructionChennaiRouteImport } from './routes/services.construction-chennai'
+import { Route as ServicesInteriorDesignBangaloreRouteImport } from './routes/services.interior-design-bangalore'
+import { Route as ServicesInteriorDesignChennaiRouteImport } from './routes/services.interior-design-chennai'
+import { Route as ServicesRenovationChennaiRouteImport } from './routes/services.renovation-chennai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesConstructionBangaloreRoute =
+  ServicesConstructionBangaloreRouteImport.update({
+    id: '/services/construction-bangalore',
+    path: '/services/construction-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesConstructionChennaiRoute =
+  ServicesConstructionChennaiRouteImport.update({
+    id: '/services/construction-chennai',
+    path: '/services/construction-chennai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesInteriorDesignBangaloreRoute =
+  ServicesInteriorDesignBangaloreRouteImport.update({
+    id: '/services/interior-design-bangalore',
+    path: '/services/interior-design-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesInteriorDesignChennaiRoute =
+  ServicesInteriorDesignChennaiRouteImport.update({
+    id: '/services/interior-design-chennai',
+    path: '/services/interior-design-chennai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesRenovationChennaiRoute =
+  ServicesRenovationChennaiRouteImport.update({
+    id: '/services/renovation-chennai',
+    path: '/services/renovation-chennai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/projects': typeof ProjectsRoute
+  '/services/construction-bangalore': typeof ServicesConstructionBangaloreRoute
+  '/services/construction-chennai': typeof ServicesConstructionChennaiRoute
+  '/services/interior-design-bangalore': typeof ServicesInteriorDesignBangaloreRoute
+  '/services/interior-design-chennai': typeof ServicesInteriorDesignChennaiRoute
+  '/services/renovation-chennai': typeof ServicesRenovationChennaiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/projects': typeof ProjectsRoute
+  '/services/construction-bangalore': typeof ServicesConstructionBangaloreRoute
+  '/services/construction-chennai': typeof ServicesConstructionChennaiRoute
+  '/services/interior-design-bangalore': typeof ServicesInteriorDesignBangaloreRoute
+  '/services/interior-design-chennai': typeof ServicesInteriorDesignChennaiRoute
+  '/services/renovation-chennai': typeof ServicesRenovationChennaiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/projects': typeof ProjectsRoute
+  '/services/construction-bangalore': typeof ServicesConstructionBangaloreRoute
+  '/services/construction-chennai': typeof ServicesConstructionChennaiRoute
+  '/services/interior-design-bangalore': typeof ServicesInteriorDesignBangaloreRoute
+  '/services/interior-design-chennai': typeof ServicesInteriorDesignChennaiRoute
+  '/services/renovation-chennai': typeof ServicesRenovationChennaiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/projects'
+    | '/services/construction-bangalore'
+    | '/services/construction-chennai'
+    | '/services/interior-design-bangalore'
+    | '/services/interior-design-chennai'
+    | '/services/renovation-chennai'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/projects'
+    | '/services/construction-bangalore'
+    | '/services/construction-chennai'
+    | '/services/interior-design-bangalore'
+    | '/services/interior-design-chennai'
+    | '/services/renovation-chennai'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/projects'
+    | '/services/construction-bangalore'
+    | '/services/construction-chennai'
+    | '/services/interior-design-bangalore'
+    | '/services/interior-design-chennai'
+    | '/services/renovation-chennai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  ProjectsRoute: typeof ProjectsRoute
+  ServicesConstructionBangaloreRoute: typeof ServicesConstructionBangaloreRoute
+  ServicesConstructionChennaiRoute: typeof ServicesConstructionChennaiRoute
+  ServicesInteriorDesignBangaloreRoute: typeof ServicesInteriorDesignBangaloreRoute
+  ServicesInteriorDesignChennaiRoute: typeof ServicesInteriorDesignChennaiRoute
+  ServicesRenovationChennaiRoute: typeof ServicesRenovationChennaiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +161,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/construction-bangalore': {
+      id: '/services/construction-bangalore'
+      path: '/services/construction-bangalore'
+      fullPath: '/services/construction-bangalore'
+      preLoaderRoute: typeof ServicesConstructionBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/construction-chennai': {
+      id: '/services/construction-chennai'
+      path: '/services/construction-chennai'
+      fullPath: '/services/construction-chennai'
+      preLoaderRoute: typeof ServicesConstructionChennaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/interior-design-bangalore': {
+      id: '/services/interior-design-bangalore'
+      path: '/services/interior-design-bangalore'
+      fullPath: '/services/interior-design-bangalore'
+      preLoaderRoute: typeof ServicesInteriorDesignBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/interior-design-chennai': {
+      id: '/services/interior-design-chennai'
+      path: '/services/interior-design-chennai'
+      fullPath: '/services/interior-design-chennai'
+      preLoaderRoute: typeof ServicesInteriorDesignChennaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/renovation-chennai': {
+      id: '/services/renovation-chennai'
+      path: '/services/renovation-chennai'
+      fullPath: '/services/renovation-chennai'
+      preLoaderRoute: typeof ServicesRenovationChennaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  ProjectsRoute: ProjectsRoute,
+  ServicesConstructionBangaloreRoute: ServicesConstructionBangaloreRoute,
+  ServicesConstructionChennaiRoute: ServicesConstructionChennaiRoute,
+  ServicesInteriorDesignBangaloreRoute: ServicesInteriorDesignBangaloreRoute,
+  ServicesInteriorDesignChennaiRoute: ServicesInteriorDesignChennaiRoute,
+  ServicesRenovationChennaiRoute: ServicesRenovationChennaiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

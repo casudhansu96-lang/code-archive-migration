@@ -1,43 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { FormEvent } from "react";
-const MARK_URL = "/logo-mark.png";
-const LOGO_URL = "/logo.png";
-
-const CONTACT = {
-  phone: "+91 63709 63093",
-  phoneLink: "+916370963093",
-  email: "sambhrantadreamspace@gmail.com",
-  whatsapp: "916370963093",
-  location: "Chennai and Bangalore",
-};
-
-const HERO = "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85";
-const TITLE = "Sambhranta Dream Space | Build Your Dream";
-const DESC = "Sambhranta Dream Space — construction, renovation and interior design services in Chennai and Bangalore. The Magical Art To Create Your Dream House.";
-
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { Areas, FAQs, ReferenceGallery } from "@/components/local-page";
+import { pageHead, homeFAQs } from "@/content/local-seo";
+const CONTACT = { phone: "+91 63709 63093", phoneLink: "+916370963093", email: "sambhrantadreamspace@gmail.com", whatsapp: "916370963093", location: "Chennai and Bangalore" };
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: HERO },
-      { name: "twitter:image", content: HERO },
-    ],
-  }),
+  head: () => ({ ...pageHead({ path: "/", title: "Builders & Interiors Chennai & Bangalore | Sambhranta", description: "Sambhranta Dream Space offers construction, renovation and interior design in Chennai and Bangalore. Discuss your home and request a WhatsApp quote.", heading: "Sambhranta Dream Space", faqs: homeFAQs }), links: [...pageHead({ path: "/", title: "", description: "", heading: "" }).links, { rel: "preload", as: "image", href: "/natural-material-interior-chennai.webp", fetchPriority: "high" }] }),
   component: Index,
 });
-
-const portfolio = [
-  ["photo-1600210492486-724fe5c67fb0", 900, "Contemporary living room design", "Living Spaces", "Comfort meets character"],
-  ["photo-1600607687920-4e2a09cf159d", 700, "Modern residential architecture", "Modern Homes", "Built around your life"],
-  ["photo-1600607687939-ce8a6c25118c", 700, "Elegant home interior with natural materials", "Interior Details", "The finishing touches"],
-  ["photo-1600566753086-00f18fb6b3ea", 700, "Bright modern home interior", "Fresh Beginnings", "Make room for more"],
-  ["photo-1600566753190-17f0baa2a6c3", 700, "Refined contemporary interior", "Thoughtful Renovation", "A new view on home"],
-] as const;
 
 type Enquiry = { name?: string; phone?: string; service?: string; budget?: string; location?: string; details?: string };
 export function buildWhatsAppMessage(d: Enquiry) {
@@ -55,11 +26,6 @@ function Index() {
 
   return (
     <>
-      <div className="topbar"><div className="wrap"><span>Construction · Renovation · Interior Design</span><span>Let’s bring your dream space to life</span></div></div>
-      <header className="wrap nav">
-        <a className="brand" href="#home" aria-label="Sambhranta Dream Space home"><img className="brandlogo" src={MARK_URL} alt="" width={46} height={46} /><span className="brandname">SAMBHRANTA<br />DREAM SPACE<small>DESIGN · BUILD · LIVE</small></span></a>
-        <nav className="navlinks" aria-label="Main navigation"><a href="#services">Services</a><a href="#about">About</a><a href="#projects">Inspiration</a><a href="#contact">Contact</a><a className="btn btn-primary" href="#quote">Get a Quote ↗</a></nav>
-      </header>
       <main>
         <section className="wrap hero" id="home">
           <div>
@@ -70,7 +36,7 @@ function Index() {
             <div className="hero-note"><span className="note-line"></span> Thoughtful design. Quality craftsmanship. Spaces made for living.</div>
           </div>
           <div className="hero-visual">
-            <div className="hero-photo" role="img" aria-label="Modern elegant home interior"></div>
+            <div className="hero-photo"><img src="/natural-material-interior-chennai.webp" alt="Modern elegant home interior with natural materials — design reference" width={1200} height={816} fetchPriority="high"/></div>
             <div className="round-stamp">DREAM<br />· DESIGN ·<br />DELIVER</div>
             <div className="photo-tag"><strong>Made for your life.</strong><span>Spaces shaped around your dreams.</span></div>
           </div>
@@ -82,20 +48,21 @@ function Index() {
             {[["⌂", "Construction", "Build your home or property with considered planning, practical execution and a focus on lasting quality.", "Plan a build ↗"],
               ["↻", "Renovation", "Refresh, rework and reimagine existing spaces to better suit your needs, style and everyday life.", "Refresh your space ↗"],
               ["✳", "Interior Design", "Bring rooms to life with thoughtful layouts, colours, finishes, lighting and details that feel like you.", "Design your interior ↗"]].map(([i, t, p, l]) => (
-              <article className="service-card" key={t}><div className="service-icon">{i}</div><h3>{t}</h3><p>{p}</p><a href="#quote">{l}</a></article>
+              <article className="service-card" key={t}><div className="service-icon">{i}</div><h3>{t}</h3><p>{p}</p><Link to={t === "Construction" ? "/services/construction-chennai" : t === "Renovation" ? "/services/renovation-chennai" : "/services/interior-design-chennai"}>{l}</Link></article>
             ))}
           </div>
+          <p className="summary-links"><Link to="/services/construction-bangalore">Construction in Bangalore ↗</Link> · <Link to="/services/interior-design-bangalore">Interiors in Bangalore ↗</Link></p>
         </div></section>
 
         <section id="about"><div className="wrap about-grid">
-          <div className="about-art" role="img" aria-label="Warm contemporary living room interior"></div>
+          <div className="about-art"><img src="/modern-living-room-interior-chennai.webp" alt="Warm contemporary living room with thoughtful seating — design reference" width={1200} height={900} loading="lazy"/></div>
           <div className="about-copy">
             <div className="eyebrow">Welcome to our space</div>
             <h2>Good spaces start with understanding you.</h2>
             <p>At <strong>Sambhranta Dream Space</strong>, we believe a home is more than walls and rooms. It is where your everyday moments happen, where comfort meets character, and where your dreams take shape.</p>
             <p>Whether you are starting from the ground up or giving a much-loved space a new chapter, we aim to make the journey clear, collaborative and personal.</p>
             <div className="checks"><span>Design-led thinking</span><span>Practical planning</span><span>Detail-focused work</span><span>Client-first approach</span></div>
-            <a className="btn btn-primary" href="#quote">Let’s Talk About Your Project ↗</a>
+            <Link className="btn btn-primary" to="/about">Meet Sambhranta Dream Space ↗</Link>
           </div>
         </div></section>
 
@@ -112,12 +79,9 @@ function Index() {
         </div></section>
 
         <section className="portfolio" id="projects"><div className="wrap">
-          <div className="section-head"><div><div className="eyebrow">A little inspiration</div><h2>Imagine what’s possible.</h2></div><p>Use these design references to start the conversation. Replace them with your own completed projects and real project photos as your portfolio grows.</p></div>
-          <div className="portfolio-grid">
-            {portfolio.map(([id, w, alt, t, s]) => (
-              <div className="portfolio-item" key={t}><img src={`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`} alt={alt} loading="lazy" /><div className="portfolio-label"><strong>{t}</strong><span>{s}</span></div></div>
-            ))}
-          </div>
+          <div className="section-head"><div><div className="eyebrow">A little inspiration</div><h2>Imagine what’s possible.</h2></div><p>Design references for your next space, not photographs of completed Sambhranta projects. Explore layouts, materials and ideas to discuss together.</p></div>
+          <ReferenceGallery/>
+          <p className="summary-links"><Link to="/projects">Explore our design references ↗</Link></p>
         </div></section>
 
         <section className="quote" id="quote"><div className="wrap quote-grid">
@@ -125,6 +89,7 @@ function Index() {
             <div className="eyebrow" style={{ color: "var(--lime)" }}>Let’s make it happen</div>
             <h2>Tell us what you’re dreaming of.</h2>
             <p className="intro">Share a few details about your project. We’ll help you take the next step toward a space you’ll love.</p>
+            <p className="summary-links"><Link to="/contact">Contact details and directions ↗</Link></p>
             <div className="contact-list">
               <div className="contact-item"><span className="contact-icon">☎</span><span><strong>Call us</strong><br /><a href={`tel:${CONTACT.phoneLink}`}>{CONTACT.phone}</a></span></div>
               <div className="contact-item"><span className="contact-icon">✉</span><span><strong>Email us</strong><br /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></span></div>
@@ -142,18 +107,14 @@ function Index() {
               <div className="field full"><label htmlFor="location">Project location</label><input id="location" name="location" placeholder="City / locality" /></div>
               <div className="field full"><label htmlFor="details">Tell us about your project</label><textarea id="details" name="details" placeholder="Property type, approximate size, your ideas and timeline..." /></div>
             </div>
-            <button className="btn btn-primary" type="submit">Send Enquiry on WhatsApp ↗</button>
+            <Button className="btn btn-primary" type="submit">Send Enquiry on WhatsApp ↗</Button>
             <p className="form-hint">This opens WhatsApp with your enquiry ready to send. No payment is collected here.</p>
           </form>
         </div></section>
 
+        <Areas/><FAQs items={homeFAQs}/>
         <section className="final-cta"><div className="wrap"><h2>Your dream home starts with one conversation.</h2><a className="btn btn-primary" href="#quote">Get Your Quote ↗</a></div></section>
       </main>
-      <footer className="footer"><div className="wrap footer-row">
-        <div className="brand"><img className="footer-logo" src={LOGO_URL} alt="Sambhranta Dream Space — the magical art to create your dream house" width={92} height={92} /><span className="brandname">SAMBHRANTA DREAM SPACE<small style={{ color: "#9fac9f" }}>THE MAGICAL ART TO CREATE YOUR DREAM HOUSE</small></span></div>
-        <div><div className="footer-links"><a href="#services">Services</a><a href="#about">About</a><a href="#projects">Inspiration</a><a href="#quote">Request a Quote</a></div><p>© {new Date().getFullYear()} Sambhranta Dream Space. All rights reserved.</p></div>
-      </div></footer>
-      <a className="wa-float" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">☏ WhatsApp Us</a>
     </>
   );
 }

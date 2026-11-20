@@ -29,5 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- The site is a single static page in src/routes/index.tsx styled by classes ported from the original HTML into src/styles.css; it keeps the original design exactly.
+- Preserve the original homepage design and CSS; additional public pages share its header, footer and visual tokens, with local editorial content in a browser-safe module.
+- Public page metadata and sitemap use the owner's canonical origin; keep the static sitemap and explicit prerender inventory synchronized when routes change, and omit lastmod without authoritative page-specific dates.
+- Keep unverified addresses, opening hours, testimonials and project claims out of published structured data; owner setup placeholders belong in the SEO launch guide.
 - The site deploys to Vercel: vercel.json uses `npm install --legacy-peer-deps` because plain `npm install` crashes on npm's peer-set resolution bug, and vite.config.ts pins `nitro: { preset: "vercel" }` so the build emits Vercel's own output format (Lovable's build ignores that preset and keeps its Cloudflare target).
