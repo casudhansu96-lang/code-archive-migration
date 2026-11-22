@@ -1,4 +1,6 @@
 # Local search launch
+- [x] Redesign shared visual tokens, header/footer and homepage in navy/gold using existing images only.
+- [x] Verify carousel, mobile menu, process accordion, public SEO and unchanged WhatsApp flow; all 11 existing tests pass.
 - [x] Add private search dashboard with profiles and confirmed owner-only access.
 - [x] Connect Search Console, add durable report cache and daily refresh, and verify signed-out flow and reporting calculations.
 - [ ] Live search data requires a verified Search Console property; organic visits require Google Analytics (connection declined).
