@@ -184,3 +184,13 @@
 /* Mobile */
 @media(max-width:760px){.topbar .wrap{flex-direction:column;gap:4px;text-align:center}.topbar-right{flex-direction:column;gap:3px}.topbar-address{font-size:9.5px;justify-content:center}.client-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.client-card{padding:20px 12px}.client-logo{width:64px;height:64px;font-size:22px}.client-card h2{font-size:15px}}
 @media(max-width:380px){.client-grid{grid-template-columns:1fr}}
+/* Mobile refinement (reference: clean builder layout — compact top bar, bold logo header, full-width stacked cards) */
+@media(max-width:760px){
+.topbar{padding:6px 0}.topbar-contact{display:none}.topbar .wrap{flex-direction:row;justify-content:center}.topbar-right{flex-direction:column;gap:2px;text-align:center}.topbar-right .social-links{display:flex;gap:22px;order:-1;padding-bottom:4px}.topbar-right .social-links svg{width:19px;height:19px}
+.nav{height:84px}.brandlogo{width:58px;height:58px}.brandname{font-size:15px}.mobile-menu svg{width:28px;height:28px}
+.navlinks.nav-open{font-size:15px;gap:0}.navlinks.nav-open>a,.navlinks.nav-open>details{padding:14px 0;border-bottom:1px solid var(--line)}.navlinks.nav-open .nav-quote{margin-top:16px;border:0}
+.hero-slide{height:82svh;max-height:none}
+.service-grid,.portfolio-grid{grid-template-columns:1fr;gap:22px}.service-card-image{height:300px}.service-card-copy p{min-height:0}.portfolio-item{height:300px}
+.section-head,.centered{text-align:center;align-items:center}.about-copy{text-align:left}
+.btn{width:100%;justify-content:center}.nav-quote{width:100%}
+}
