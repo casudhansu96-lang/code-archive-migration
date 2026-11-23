@@ -24,6 +24,7 @@ export default defineConfig({
       { path: "/about" },
       { path: "/contact" },
       { path: "/projects" },
+      { path: "/clients" },
     ],
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

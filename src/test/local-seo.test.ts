@@ -4,12 +4,12 @@ import { allPages, BUSINESS, businessSchema, SITE } from '@/content/local-seo';
 import { buildWhatsAppMessage } from '@/routes/index';
 
 describe('Local business launch rules', () => {
-  it('uses the owner’s HTTPS www origin for all nine public sitemap URLs', () => {
+  it('uses the owner’s HTTPS www origin for all ten public sitemap URLs', () => {
     expect(SITE).toBe('https://www.sambhranta.com');
     const xml = readFileSync('public/sitemap.xml', 'utf8');
     const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-    expect(urls).toEqual(['/', ...allPages.map(p => p.path)].map(p => SITE + p));
-    expect(urls).toHaveLength(9);
+    expect(urls).toEqual(['/', ...allPages.map(p => p.path), '/clients'].map(p => SITE + p));
+    expect(urls).toHaveLength(10);
   });
   it('retains the exact owner contact number', () => {
     expect(BUSINESS.telephone).toBe('+91 63709 63093');

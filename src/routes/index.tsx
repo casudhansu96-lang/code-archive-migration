@@ -7,7 +7,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Areas, FAQs, ReferenceGallery } from "@/components/local-page";
 import { pageHead, homeFAQs } from "@/content/local-seo";
-const CONTACT = { phone: "+91 63709 63093", phoneLink: "+916370963093", email: "sambhrantadreamspace@gmail.com", whatsapp: "916370963093", location: "Chennai and Bangalore" };
+const CONTACT = { phone: "+91 63709 63093", phoneLink: "+916370963093", email: "info@sambhranta.com", whatsapp: "916370963093", location: "Chennai and Bangalore" };
 export const Route = createFileRoute("/")({
   head: () => ({ ...pageHead({ path: "/", title: "Builders & Interiors Chennai & Bangalore | Sambhranta", description: "Sambhranta Dream Space offers construction, renovation and interior design in Chennai and Bangalore. Discuss your home and request a WhatsApp quote.", heading: "Sambhranta Dream Space", faqs: homeFAQs }), links: [...pageHead({ path: "/", title: "", description: "", heading: "" }).links, { rel: "preload", as: "image", href: "/natural-material-interior-chennai.webp", fetchPriority: "high" }] }),
   component: Index,
