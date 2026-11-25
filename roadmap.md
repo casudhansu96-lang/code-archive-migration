@@ -1,4 +1,8 @@
 # Local search launch
+- [ ] Add secure admin CMS, private inbox/applications, image management and database-backed public pages without changing public design.
+- [ ] Provision first administrator for info@sambhranta.com; no public signup.
+- [ ] Public photo publishing requires workspace permission for public buckets; keep new uploads private meanwhile.
+- [ ] Verify CMS save/read-back, public forms, mobile layout and access isolation.
 - [x] Redesign shared visual tokens, header/footer and homepage in navy/gold using existing images only.
 - [x] Verify carousel, mobile menu, process accordion, public SEO and unchanged WhatsApp flow; all 11 existing tests pass.
 - [x] Add private search dashboard with profiles and confirmed owner-only access.
